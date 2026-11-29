@@ -1,3 +1,3 @@
 A
 BB
-test diff
+test diff2
