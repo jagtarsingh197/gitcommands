@@ -1,3 +1,4 @@
 A
 BB
 test2 branch
+test2 git pull
