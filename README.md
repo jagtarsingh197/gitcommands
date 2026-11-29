@@ -115,7 +115,89 @@ Merge the `additional-commands` branch into the current branch:
 git merge additional-commands
 ```
 
-Create an additional branch, switch to it, and push it to the remote:
+The following demos use separate local repositories, so they do not affect your project. Run each demo from the same parent directory; open a new terminal or run `cd ..` before starting the second demo.
+
+### Merge demo: resolve a conflict
+
+This self-contained demo creates a local `main` and `child` branch. Both change the same line, so merging `main` into `child` intentionally causes a conflict. Run these commands from the folder where you want the demo directory created:
+
+```bash
+mkdir git-merge-demo
+cd git-merge-demo
+git init -b main
+git config user.name "Git Learning"
+git config user.email "git-learning@example.com"
+
+printf 'Original line\n' > demo.txt
+git add demo.txt
+git commit -m "Add original line"
+
+git switch -c child
+printf 'Change from child\n' > demo.txt
+git commit -am "Change line on child"
+
+git switch main
+printf 'Change from main\n' > demo.txt
+git commit -am "Change line on main"
+
+git switch child
+git merge main
+```
+
+The merge is expected to stop with a conflict in `demo.txt`. Resolve it by keeping both changes, then complete the merge commit:
+
+```bash
+printf 'Change from main and child\n' > demo.txt
+git add demo.txt
+git commit -m "Merge main into child"
+git log --oneline --graph --all
+```
+
+### Rebase demo: resolve a conflict
+
+This separate demo creates the same branch history, then rebases `child` onto `main`. The same-line edits intentionally cause a conflict during the rebase:
+
+```bash
+mkdir git-rebase-demo
+cd git-rebase-demo
+git init -b main
+git config user.name "Git Learning"
+git config user.email "git-learning@example.com"
+
+printf 'Original line\n' > demo.txt
+git add demo.txt
+git commit -m "Add original line"
+
+git switch -c child
+printf 'Change from child\n' > demo.txt
+git commit -am "Change line on child"
+
+git switch main
+printf 'Change from main\n' > demo.txt
+git commit -am "Change line on main"
+
+git switch child
+git rebase main
+```
+
+The rebase is expected to stop with a conflict in `demo.txt`. Resolve it by keeping both changes, stage the resolved file, and continue replaying the child commit:
+
+```bash
+printf 'Change from main and child\n' > demo.txt
+git add demo.txt
+git rebase --continue
+git log --oneline --graph --all
+```
+
+During a rebase, use `git rebase --continue` after resolving and staging each conflict; do not run `git commit`. The rebase replays the child commits on top of `main`, rewriting their commit IDs. The merge demo instead creates a merge commit and leaves the original child commit intact. Both demos are local and do not change your actual project branches or require a remote.
+
+Create and switch to a new branch in one step:
+
+```bash
+git switch -c newbranch
+```
+
+To create and publish the `additional-commands` branch:
 
 ```bash
 git branch additional-commands
