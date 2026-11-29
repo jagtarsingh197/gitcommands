@@ -206,3 +206,15 @@ git switch additional-commands
 git push --set-upstream origin additional-commands
 ```
 
+## `git checkout`
+
+`git checkout` is an older command that can switch branches, create branches, or restore files. Modern Git provides clearer commands for these tasks:
+
+| Older command | Modern equivalent | What it does |
+|---|---|---|
+| `git checkout test1` | `git switch test1` | Switches to the existing `test1` branch |
+| `git checkout -b test1` | `git switch -c test1` | Creates and switches to `test1` |
+| `git checkout -- demo.txt` | `git restore demo.txt` | Restores `demo.txt` from the staging area |
+
+Restoring a file this way discards its unstaged changes. Use `git switch` for branch changes and `git restore` for restoring files.
+
